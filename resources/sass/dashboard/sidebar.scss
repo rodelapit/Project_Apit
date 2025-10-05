@@ -1,0 +1,92 @@
+.sidebar {
+  width: 220px;
+  background: #ffffff; /* sidebar background: white */
+  color: #111827; /* default text color (gray-900) */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100vh;
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 10;
+}
+.sidebar-logo {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #374151; /* slightly muted */
+  margin-bottom: 2rem;
+}
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar-nav li {
+  padding: 0.25rem 0; /* reduce outer li padding so link pill can size itself */
+  margin-bottom: 0.25rem;
+}
+
+.sidebar-nav a {
+  color: #374151; /* gray-700 */
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem; /* make the link itself look like a pill */
+  border-radius: 12px;
+  width: 100%;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sidebar-nav a:hover {
+  background: #f3f4f6; /* gray-100 */
+  color: #111827;
+}
+
+.sidebar-nav .active {
+  background: #1e40af; /* blue-800 */
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 4px 8px rgba(16,24,40,0.06);
+}
+
+/* If NavLink applies the active class to the <a> itself, ensure both selectors are covered */
+.sidebar-nav a.active {
+  background: #1e40af;
+  color: #fff !important;
+  font-weight: 700;
+}
+.sidebar-bottom {
+  margin-top: 2rem;
+}
+.sidebar-bottom ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+.sidebar-bottom li {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.sidebar-logout {
+  width: 100%;
+  padding: 0.7rem;
+  background: #fff;
+  color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.sidebar-logout:hover {
+  background: #e0e7ff;
+}

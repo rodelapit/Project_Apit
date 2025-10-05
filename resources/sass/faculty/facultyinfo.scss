@@ -1,0 +1,271 @@
+.facultyinfo-container {
+  padding: 1rem; /* smaller outer padding */
+}
+.facultyinfo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+.facultyinfo-title {
+  font-weight: 700;
+  font-size: 1.25rem; /* smaller title */
+}
+.facultyinfo-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+.facultyinfo-select {
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  font-size: 0.9rem;
+}
+.facultyinfo-add-btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.facultyinfo-search-row {
+  margin: 0.8rem 0;
+  display: flex;
+  gap: 0.6rem;
+}
+.facultyinfo-search {
+  flex: 1;
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+}
+.facultyinfo-search-icon {
+  display: flex;
+  align-items: center;
+  color: #64748b;
+  font-size: 1.05rem;
+  margin-left: -1.6rem;
+}
+.facultyinfo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.facultyinfo-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  border: 1px solid #e5e7eb;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.card-compact {
+  max-width: 380px;
+  padding: 0.6rem;
+}
+.card-top {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+.avatar-wrap {
+  flex: 0 0 auto;
+}
+.facultyinfo-avatar.large {
+  width: 48px;
+  height: 48px;
+}
+.card-header-text {
+  display: flex;
+  flex-direction: column;
+}
+.facultyinfo-tags-row {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+.contact-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  color: #374151;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #fff;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #eef2ff00;
+}
+.contact-item .icon { opacity: 0.8 }
+.year-level { margin-top: 0.6rem; }
+.year-label { font-weight: 700; font-size: 0.9rem; }
+.year-value { color: #6b7280; margin-top: 0.2rem }
+.card-actions { display:flex; gap:0.5rem; margin-top: 0.5rem }
+.facultyinfo-edit-btn.small, .facultyinfo-delete-btn.small { padding: 0.45rem 0.9rem; font-size: 0.9rem }
+.facultyinfo-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.facultyinfo-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.facultyinfo-name {
+  font-weight: 700;
+  font-size: 1rem;
+}
+.facultyinfo-id {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+.facultyinfo-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.facultyinfo-tag {
+  border-radius: 6px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #2563eb;
+}
+.facultyinfo-tag.professor { background: #e0e7ff; }
+.facultyinfo-tag.assistant { background: #fef3c7; }
+.facultyinfo-tag.dean { background: #f3e8ff; }
+.facultyinfo-tag.student { background: #fee2e2; }
+.facultyinfo-tag.staff { background: #d1fae5; }
+.facultyinfo-tag.bap { background: #fde68a; }
+.facultyinfo-tag.csp { background: #a7f3d0; }
+.facultyinfo-email, .facultyinfo-phone {
+  color: #64748b;
+  font-size: 0.97rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.facultyinfo-exp-label {
+  font-weight: bold;
+  font-size: 0.97rem;
+}
+.facultyinfo-exp-value {
+  color: #64748b;
+  font-size: 0.97rem;
+}
+.facultyinfo-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.7rem;
+}
+.facultyinfo-edit-btn {
+  background: #f3f4f6;
+  color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  font-weight: bold;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.facultyinfo-delete-btn {
+  background: #f3f4f6;
+  color: #64748b;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  font-weight: bold;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.facultyinfo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.facultyinfo-modal {
+  background: #fff;
+  padding: 2.25rem;
+  border-radius: 14px;
+  width: 980px; /* wider to match screenshot */
+  max-width: calc(100% - 48px);
+  box-shadow: 0 12px 40px rgba(2,6,23,0.18);
+  /* keep modal content accessible on small viewports */
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  position: relative;
+}
+.facultyinfo-modal h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.faculty-section { margin-bottom: 1.25rem; }
+.faculty-section h3 { margin: 0 0 0.6rem 0; font-size: 1rem; font-weight:700 }
+
+.facultyinfo-modal form { display: block }
+.facultyinfo-modal input,
+.facultyinfo-modal select,
+.facultyinfo-modal textarea {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  font-size: 0.97rem;
+}
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 0.6rem }
+.two-col .full { grid-column: 1 / -1 }
+
+.profile-row { display:flex; gap:1.5rem; align-items:center }
+.profile-row .avatar-preview { width:72px; height:72px; border-radius:50%; overflow:hidden }
+.profile-row .avatar-preview img { width:100%; height:100%; object-fit:cover }
+
+.modal-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:0.8rem;
+  margin-top:1rem;
+  /* stick actions to bottom when modal content scrolls */
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  z-index: 2;
+  border-top: 1px solid rgba(0,0,0,0.04);
+}
+.modal-actions button { min-width:110px }
+
+/* Make Save more prominent inside modal */
+.facultyinfo-modal .facultyinfo-edit-btn {
+  background: #2563eb;
+  color: #fff;
+}
+.facultyinfo-modal .facultyinfo-delete-btn {
+  background: transparent;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+}

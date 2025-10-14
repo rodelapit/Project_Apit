@@ -204,6 +204,59 @@
   display: inline-block;
 }
 
+.students-per-course .students-per-course-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.students-per-course .students-per-course-header h3 {
+  margin: 0;
+  font-weight: 600;
+}
+.students-per-course .department-dropdown {
+  position: relative;
+}
+.students-per-course .department-dropdown .dropdown-toggle {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.students-per-course .department-dropdown .caret {
+  font-size: 0.8rem;
+}
+.students-per-course .department-dropdown .dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+  list-style: none;
+  padding: 0.5rem 0;
+  min-width: 140px;
+  z-index: 40;
+}
+.students-per-course .department-dropdown .dropdown-menu li {
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.students-per-course .department-dropdown .dropdown-menu li:hover {
+  background: #f3f4f6;
+}
+.students-per-course .donut-chart {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
 .dashboard-container {
   display: flex;
   min-height: 100vh;
@@ -278,12 +331,203 @@
   margin: 2rem;
 }
 
-.page-container {
-  padding: 2rem;
+/* AddStudentModal styles */
+.asm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.asm-modal {
   background: #fff;
+  border-radius: 8px;
+  width: 760px;
+  max-width: calc(100% - 40px);
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.asm-modal h2 {
+  margin: 0 0 12px 0;
+}
+
+.asm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.asm-row {
+  display: flex;
+  gap: 12px;
+}
+
+.asm-row input, .asm-row select {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+}
+
+.asm-row input[type=date] {
+  padding: 8px 10px;
+}
+
+.asm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.asm-cancel {
+  background: transparent;
+  border: 1px solid #ddd;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+.asm-save {
+  background: #2b67f6;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+/* legacy container removed; styles for report live below */
+/* Report page styles */
+.report-page {
+  padding: 2rem 2.5rem;
+  min-height: 100%;
+  background: transparent;
+}
+.report-page .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.report-page .page-header h1 {
+  font-size: 28px;
+  margin: 0;
+  font-weight: 700;
+}
+.report-page .report-card {
+  background: #ffffff;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  margin: 2rem;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 4px 16px rgba(27, 31, 35, 0.03);
+  border: 1px solid rgba(27, 31, 35, 0.05);
+}
+.report-page .card-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.report-page .card-filters .filter {
+  display: flex;
+  flex-direction: column;
+}
+.report-page .card-filters .filter label {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+.report-page .card-filters .filter select {
+  min-width: 200px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(27, 31, 35, 0.07);
+  background: #fbfdff;
+  font-size: 14px;
+}
+.report-page .table-wrap {
+  overflow: auto;
+}
+.report-page .report-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+.report-page .report-table thead th {
+  text-align: left;
+  padding: 18px 12px;
+  font-weight: 600;
+  color: #6b7280;
+  background: #fbfdff;
+  border-bottom: 1px solid rgba(27, 31, 35, 0.06);
+}
+.report-page .report-table tbody td {
+  padding: 18px 12px;
+  border-bottom: 1px solid rgba(27, 31, 35, 0.03);
+  vertical-align: middle;
+  color: #111827;
+}
+.report-page .report-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.report-page .report-table .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+  color: #374151;
+  font-size: 13px;
+}
+.report-page .badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f172a;
+  background: #e6f0ff;
+}
+.report-page .badge.course.geology {
+  background: #e9f5ff;
+}
+.report-page .badge.course.bsit {
+  background: #eaf8ff;
+}
+.report-page .badge.status.enrolled {
+  background: #dff7e6;
+  color: #065f46;
+}
+.report-page .card-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+.report-page .card-footer .pagination {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.report-page .card-footer .pagination .pg {
+  background: transparent;
+  border: none;
+  color: #374151;
+  font-weight: 600;
+  cursor: pointer;
+}
+.report-page .card-footer .pagination .pages {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.report-page .card-footer .pagination .pages .page {
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.report-page .card-footer .pagination .pages .page.active {
+  background: #e6f0ff;
+  color: #1f2937;
+  font-weight: 700;
 }
 
 .page-container {
@@ -308,6 +552,149 @@
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   margin: 2rem;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 3rem;
+}
+.login-page .login-grid {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 2rem;
+  align-items: center;
+}
+.login-page .illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.login-page .panel {
+  background: #ffffff;
+  padding: 2.4rem;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.login-page .signin-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827; /* near black */
+  margin-bottom: 1rem;
+}
+.login-page .form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.login-page .field {
+  display: block;
+}
+.login-page .input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e6e6ef;
+  background: #fff;
+  color: #111827;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+.login-page .btn-primary {
+  display: inline-block;
+  width: 100%;
+  padding: 12px 16px;
+  background: #2b73b8; /* blue */
+  color: #fff;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.login-page .forgot {
+  text-align: right;
+  font-size: 13px;
+  color: #2b73b8;
+  margin-top: 6px;
+}
+.login-page {
+  /* responsive */
+}
+@media (max-width: 900px) {
+  .login-page .login-grid {
+    grid-template-columns: 1fr;
+  }
+  .login-page .illustration {
+    display: none; /* hide illustration on small */
+  }
+  .login-page .panel {
+    padding: 1.2rem;
+  }
+}
+
+/* Styles compatible with React Login component in resources/js/components/Login.js */
+.login-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+
+.login-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.login-form .field {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form .label-text {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.login-form input {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e6e6ef;
+  font-size: 14px;
+}
+
+.hint {
+  margin-top: 0.9rem;
+  color: #6b7280;
+  font-size: 13px;
 }
 
 body {

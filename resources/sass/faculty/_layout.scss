@@ -1,0 +1,59 @@
+.facultyinfo-container {
+  padding: 1rem; /* smaller outer padding */
+}
+.facultyinfo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+.facultyinfo-title {
+  font-weight: 700;
+  font-size: 1.25rem; /* smaller title */
+}
+.facultyinfo-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+.facultyinfo-select {
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  font-size: 0.9rem;
+}
+.facultyinfo-add-btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.facultyinfo-search-row {
+  margin: 0.8rem 0;
+  display: flex;
+  gap: 0.6rem;
+}
+.facultyinfo-search {
+  flex: 1;
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+}
+.facultyinfo-search-icon {
+  display: flex;
+  align-items: center;
+  color: #64748b;
+  font-size: 1.05rem;
+  margin-left: -1.6rem;
+}
+.facultyinfo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}

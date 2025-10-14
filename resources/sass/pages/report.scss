@@ -1,1 +1,146 @@
-.page-container { padding: 2rem; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin: 2rem; }
+/* legacy container removed; styles for report live below */
+/* Report page styles */
+
+.report-page {
+	padding: 2rem 2.5rem;
+	min-height: 100%;
+	background: transparent;
+
+	.page-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 1rem;
+
+		h1 {
+			font-size: 28px;
+			margin: 0;
+			font-weight: 700;
+		}
+	}
+
+	.report-card {
+		background: #ffffff;
+		border-radius: 12px;
+		padding: 1.25rem 1.5rem;
+		box-shadow: 0 4px 16px rgba(27,31,35,0.03);
+		border: 1px solid rgba(27,31,35,0.05);
+	}
+
+	.card-filters {
+		display: flex;
+		gap: 1rem;
+		margin-bottom: 1.25rem;
+
+		.filter {
+			display: flex;
+			flex-direction: column;
+
+			label {
+				font-size: 13px;
+				color: #6b7280;
+				margin-bottom: 6px;
+			}
+
+			select {
+				min-width: 200px;
+				padding: 10px 12px;
+				border-radius: 8px;
+				border: 1px solid rgba(27,31,35,0.07);
+				background: #fbfdff;
+				font-size: 14px;
+			}
+		}
+	}
+
+	.table-wrap {
+		overflow: auto;
+	}
+
+	.report-table {
+		width: 100%;
+		border-collapse: collapse;
+		min-width: 800px;
+
+		thead th {
+			text-align: left;
+			padding: 18px 12px;
+			font-weight: 600;
+			color: #6b7280;
+			background: #fbfdff;
+			border-bottom: 1px solid rgba(27,31,35,0.06);
+		}
+
+		tbody td {
+			padding: 18px 12px;
+			border-bottom: 1px solid rgba(27,31,35,0.03);
+			vertical-align: middle;
+			color: #111827;
+		}
+
+		tbody tr:last-child td {
+			border-bottom: none;
+		}
+
+		.mono {
+			font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;
+			color: #374151;
+			font-size: 13px;
+		}
+	}
+
+	.badge {
+		display: inline-block;
+		padding: 6px 10px;
+		border-radius: 16px;
+		font-size: 12px;
+		font-weight: 600;
+		color: #0f172a;
+		background: #e6f0ff;
+	}
+
+		.badge.course.geology { background:#e9f5ff; }
+		.badge.course.bsit { background:#eaf8ff; }
+
+	.badge.status.enrolled { background: #dff7e6; color: #065f46; }
+
+	.card-footer {
+		margin-top: 1.5rem;
+		display: flex;
+		justify-content: center;
+
+		.pagination {
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+
+			.pg {
+				background: transparent;
+				border: none;
+				color: #374151;
+				font-weight: 600;
+				cursor: pointer;
+			}
+
+			.pages {
+				display:flex;
+				gap: 6px;
+				align-items:center;
+
+				.page {
+					border: none;
+					background: transparent;
+					padding: 8px 10px;
+					border-radius: 6px;
+					cursor: pointer;
+				}
+
+				.page.active {
+					background: #e6f0ff;
+					color: #1f2937;
+					font-weight: 700;
+				}
+			}
+		}
+	}
+}

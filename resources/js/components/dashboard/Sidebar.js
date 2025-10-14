@@ -16,7 +16,7 @@ const Sidebar = () => {
           <li><NavLink to="/faculty" className={({isActive}) => isActive ? 'active' : ''}>Faculty</NavLink></li>
           <li><NavLink to="/student" className={({isActive}) => isActive ? 'active' : ''}>Student</NavLink></li>
           <li><NavLink to="/report" className={({isActive}) => isActive ? 'active' : ''}>Report</NavLink></li>
-          <li><NavLink to="/archive" className={({isActive}) => isActive ? 'active' : ''}>Archive</NavLink></li>
+          <li><NavLink to="/course" className={({isActive}) => isActive ? 'active' : ''}>Course</NavLink></li>
         </ul>
       </nav>
       <div className="sidebar-bottom">

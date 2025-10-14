@@ -1,0 +1,62 @@
+.students-per-course {
+  .students-per-course-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+
+    h3 {
+      margin: 0;
+      font-weight: 600;
+    }
+  }
+
+  .department-dropdown {
+    position: relative;
+
+    .dropdown-toggle {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .caret {
+      font-size: 0.8rem;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.12);
+      list-style: none;
+      padding: 0.5rem 0;
+      min-width: 140px;
+      z-index: 40;
+
+      li {
+        padding: 0.6rem 1rem;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      li:hover {
+        background: #f3f4f6;
+      }
+    }
+  }
+
+  .donut-chart {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}

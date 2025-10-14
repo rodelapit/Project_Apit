@@ -1,0 +1,154 @@
+// Login page styles matching provided design
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 3rem;
+
+  .login-grid {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .panel {
+    background: #ffffff;
+    padding: 2.4rem;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  .signin-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827; /* near black */
+    margin-bottom: 1rem;
+  }
+
+  .form-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .field {
+    display: block;
+  }
+
+  .input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #e6e6ef;
+    background: #fff;
+    color: #111827;
+    box-sizing: border-box;
+    font-size: 14px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 16px;
+    background: #2b73b8; /* blue */
+    color: #fff;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .forgot {
+    text-align: right;
+    font-size: 13px;
+    color: #2b73b8;
+    margin-top: 6px;
+  }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    .login-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .illustration {
+      display: none; /* hide illustration on small */
+    }
+
+    .panel {
+      padding: 1.2rem;
+    }
+  }
+}
+
+/* Styles compatible with React Login component in resources/js/components/Login.js */
+.login-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+
+.login-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.login-form .field {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form .label-text {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.login-form input {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e6e6ef;
+  font-size: 14px;
+}
+
+.hint {
+  margin-top: 0.9rem;
+  color: #6b7280;
+  font-size: 13px;
+}

@@ -1,1 +1,28 @@
 .page-container { padding: 2rem; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin: 2rem; }
+
+/* AddStudentModal styles */
+.asm-modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0,0,0,0.45);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 2000;
+}
+.asm-modal {
+	background: #fff;
+	border-radius: 8px;
+	width: 760px;
+	max-width: calc(100% - 40px);
+	padding: 24px;
+	box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.asm-modal h2 { margin: 0 0 12px 0; }
+.asm-form { display: flex; flex-direction: column; gap: 12px; }
+.asm-row { display: flex; gap: 12px; }
+.asm-row input, .asm-row select { flex: 1; padding: 10px 12px; border: 1px solid #e6e6e6; border-radius: 6px; }
+.asm-row input[type="date"] { padding: 8px 10px; }
+.asm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.asm-cancel { background: transparent; border: 1px solid #ddd; padding: 8px 14px; border-radius: 6px; }
+.asm-save { background: #2b67f6; color: white; border: none; padding: 8px 14px; border-radius: 6px; }

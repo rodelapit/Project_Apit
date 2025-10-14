@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Faculty;
-use Illuminate\Support\Str;
 
 class FacultyController extends Controller
 {
@@ -59,6 +58,19 @@ class FacultyController extends Controller
             return response()->json($faculty);
         } catch (\Illuminate\Validation\ValidationException $ve) {
             return response()->json(['message' => 'Validation failed', 'errors' => $ve->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Server error', 'error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function destroy($id)
+    {
+        try {
+            $faculty = Faculty::findOrFail($id);
+            $faculty->delete();
+            return response()->json(['message' => 'Faculty deleted']);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['message' => 'Faculty not found'], 404);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Server error', 'error' => $e->getMessage()], 500);
         }

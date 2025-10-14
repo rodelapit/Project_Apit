@@ -136,9 +136,11 @@ const FacultyInfo = () => {
       if (editingId) {
         const updated = body;
         setFacultyList(prev => prev.map(f => f.id === updated.id ? updated : f));
+        try { window.dispatchEvent(new Event('dataUpdated')); } catch (e) { /* noop */ }
       } else {
         const newFaculty = body;
         setFacultyList(prev => [newFaculty, ...prev]);
+        try { window.dispatchEvent(new Event('dataUpdated')); } catch (e) { /* noop */ }
       }
       setForm({ ...defaultForm });
       setFilePreview('');
@@ -214,7 +216,45 @@ const FacultyInfo = () => {
 
             <div className="card-actions">
               <button className="facultyinfo-edit-btn small" onClick={() => openEdit(faculty)}>✏️ Edit</button>
-              <button className="facultyinfo-delete-btn small">🗑️</button>
+              <button
+                className="facultyinfo-delete-btn small"
+                onClick={async () => {
+                  // confirm then call API
+                  if (!confirm(`Delete ${faculty.name || 'this faculty'} (ID: ${faculty.id})?`)) return;
+                  try {
+                    let res = await fetch(`/api/faculty/${faculty.id}`, { method: 'DELETE' });
+                    if (!res.ok) {
+                      // fallback: some servers/proxies disallow DELETE; try POST with _method override
+                      if (res.status === 405) {
+                        const formBody = new URLSearchParams();
+                        formBody.append('_method', 'DELETE');
+                        const res2 = await fetch(`/api/faculty/${faculty.id}`, {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                          body: formBody.toString()
+                        });
+                        if (!res2.ok) {
+                          const body = await res2.json().catch(() => ({}));
+                          throw new Error(body.message || `Server returned ${res2.status}`);
+                        }
+                        // success via method override
+                        setFacultyList(prev => prev.filter(f => f.id !== faculty.id));
+                        try { window.dispatchEvent(new Event('dataUpdated')); } catch (e) { /* noop */ }
+                        return;
+                      }
+                      const body = await res.json().catch(() => ({}));
+                      throw new Error(body.message || `Server returned ${res.status}`);
+                    }
+                    // remove from list
+                    setFacultyList(prev => prev.filter(f => f.id !== faculty.id));
+                    try { window.dispatchEvent(new Event('dataUpdated')); } catch (e) { /* noop */ }
+                  } catch (err) {
+                    alert('Unable to delete faculty. ' + err.message);
+                  }
+                }}
+              >
+                🗑️
+              </button>
             </div>
           </div>
         ))}
